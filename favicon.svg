@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Site icon">
+  <rect width="64" height="64" rx="14" fill="#0D5C63"/>
+  <rect x="14" y="18" width="24" height="4" rx="2" fill="#2DD4BF"/>
+  <path d="M 12 34 Q 22 26 32 34 T 52 34" fill="none" stroke="#F1F5F4" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M 12 44 Q 22 36 32 44 T 52 44" fill="none" stroke="#2DD4BF" stroke-opacity="0.72" stroke-width="2.6" stroke-linecap="round"/>
+</svg>
