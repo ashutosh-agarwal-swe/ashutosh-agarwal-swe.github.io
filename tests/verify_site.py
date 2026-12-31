@@ -130,8 +130,8 @@ def main() -> int:
     check("In development (targeting Steam)" in index_text, "Missing Slackwater status")
     canonical_ai = [
         "Built with AI-assisted development (coding fixes, security and optimization).",
-        "Written with AI assistance; directed, reviewed, and tested by me.",
-        "Built by AI; reviewed and tested by me.",
+        "Written with AI assistance; directed, reviewed, and tested by me, then reviewed by a theatre production student.",
+        "Built by AI; reviewed and tested by me, then play-tested by 3 outside testers.",
         "About 90% built by AI; directed, reviewed, and tested by me.",
         "Written by me; AI used for review and debugging.",
         "Built with AI-assisted development: I directed the design, then tested, debugged and tuned it on real hardware.",
