@@ -105,7 +105,10 @@ def main() -> int:
     check('rel="canonical" href="https://ashutoshagarwal.ca/"' in index_text, "Missing canonical link")
     check('http-equiv="Content-Security-Policy"' in index_text, "Missing CSP meta in index.html")
     check('http-equiv="Content-Security-Policy"' in p404_text, "Missing CSP meta in 404.html")
-    check("connect-src 'none'" in index_text, "CSP should keep connect-src none")
+    check("connect-src https://cloudflareinsights.com;" in index_text, "CSP connect-src should allow only Cloudflare Web Analytics")
+    check("script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com;" in index_text, "CSP script-src should allow only self and Cloudflare beacon")
+    check(index_text.count("static.cloudflareinsights.com/beacon.min.js") == 1, "Expected exactly one Cloudflare Web Analytics beacon")
+    check("zero cookies, analytics" not in index_text, "Privacy note must not claim no analytics")
     check('property="og:image" content="https://ashutoshagarwal.ca/og-image.png"' in index_text, "Missing OG image tag")
     check('name="twitter:card"' in index_text, "Missing Twitter card tag")
     check('name="twitter:image"' in index_text, "Missing Twitter image tag")
@@ -175,8 +178,8 @@ def main() -> int:
     check(len(re.findall(r'class="filter-btn"[^>]+aria-pressed="(true|false)"', index_text)) == 4, "All 4 filter buttons must have aria-pressed")
     check('id="screenside-try"' in index_text and "<iframe" not in index_text.lower(), "Expected static Screenside link-out card without iframe")
     # Ensure no unjustified third-party URLs in index.html
-    allowed_hosts = ("ashutoshagarwal.ca", "screenside.ca", "draftboard.screenside.ca", "github.com", "www.linkedin.com", "schema.org", "www.w3.org")
-    for url in re.findall(r"https?://([^/\"'\s<>]+)", index_text):
+    allowed_hosts = ("ashutoshagarwal.ca", "screenside.ca", "draftboard.screenside.ca", "github.com", "www.linkedin.com", "schema.org", "www.w3.org", "static.cloudflareinsights.com", "cloudflareinsights.com")
+    for url in re.findall(r"https?://([^/\"'\s<>;]+)", index_text):
         check(url in allowed_hosts, f"Unexpected external host in index.html: {url}")
 
     # Jan 1, 2027 v2 (steering): timeline, skill highlighting, progressive scroll reveal, copy-email fallback
