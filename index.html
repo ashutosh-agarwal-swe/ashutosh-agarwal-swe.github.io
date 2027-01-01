@@ -14,7 +14,7 @@
   <meta property="og:locale" content="en_CA">
   <meta property="og:site_name" content="Ashutosh Agarwal">
   <meta property="og:title" content="Ashutosh Agarwal — Software Engineering Student, UNB">
-  <meta property="og:description" content="Founder of Screenside Signals. Local-first browser tools, Java software, AI-assisted 3D simulations, and ESP32 hardware. Seeking a Summer 2027 software internship.">
+  <meta property="og:description" content="Software Engineering student at UNB. Local-first browser tools, Java software, 3D simulations, and ESP32 hardware. Seeking a Summer 2027 software internship.">
   <meta property="og:url" content="https://ashutoshagarwal.ca/">
   <meta property="og:image" content="https://ashutoshagarwal.ca/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
   <meta property="og:image:alt" content="Ashutosh Agarwal — Software Engineering Student, University of New Brunswick">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Ashutosh Agarwal — Software Engineering Student, UNB">
-  <meta name="twitter:description" content="Founder of Screenside Signals. Seeking a Summer 2027 software internship.">
+  <meta name="twitter:description" content="Software Engineering student at UNB. Seeking a Summer 2027 software internship.">
   <meta name="twitter:image" content="https://ashutoshagarwal.ca/og-image.png">
 
   <!-- Structured Data (AEO / SEO) -->
@@ -38,11 +38,6 @@
       "@type": "CollegeOrUniversity",
       "name": "University of New Brunswick"
     },
-    "founder": {
-      "@type": "Organization",
-      "name": "Screenside Signals",
-      "url": "https://screenside.ca/"
-    },
     "sameAs": [
       "https://www.linkedin.com/in/ashutosh-agarwal-unb/",
       "https://github.com/ashutosh-agarwal-swe",
@@ -51,17 +46,38 @@
   }
   </script>
   <title>Ashutosh Agarwal — Software Engineering Student, UNB</title>
-  <meta name="description" content="Ashutosh Agarwal — Software Engineering Student at the University of New Brunswick (BScSwE, Expected 2029) and Founder of Screenside Signals. Seeking a Summer 2027 software internship.">
+  <meta name="description" content="Ashutosh Agarwal — Software Engineering Student at the University of New Brunswick (BScSwE, Expected 2029). Seeking a Summer 2027 software internship.">
   <script>
     (function () {
       try {
-        var saved = localStorage.getItem("aa-theme");
+        document.documentElement.classList.add("js");
+      var saved = localStorage.getItem("aa-theme");
         if (saved === "dark" || saved === "light") {
           document.documentElement.setAttribute("data-theme", saved);
         }
         var meta = document.getElementById("theme-color-meta");
         if (meta) meta.setAttribute("content", document.documentElement.getAttribute("data-theme") === "dark" ? "#071419" : "#F7F8F7");
       } catch (e) {}
+    })();
+  </script>
+  <script>
+    // Progressive reveal: only hide content when animation and observation are available.
+    (function () {
+      var root = document.documentElement;
+      try {
+        if (!("IntersectionObserver" in window)) return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        root.classList.add("reveal-enabled");
+        window.setTimeout(function () {
+          document.querySelectorAll(".reveal").forEach(function (el) {
+            if (!el.classList.contains("visible")) el.classList.add("reveal-instant");
+            el.classList.add("visible");
+          });
+          root.classList.remove("reveal-enabled");
+        }, 1500);
+      } catch (e) {
+        root.classList.remove("reveal-enabled");
+      }
     })();
   </script>
   <style>
@@ -279,6 +295,7 @@
       transition: color 0.15s ease;
     }
     nav a:hover, nav a:focus-visible { color: var(--accent); }
+    .section-note a, .kt-disclaimer a { color: var(--accent); text-underline-offset: 2px; }
     .nav-cta {
       background: var(--accent); color: var(--accent-ink) !important;
       padding: 8px 14px; border-radius: var(--radius-pill);
@@ -717,8 +734,15 @@
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.45s ease, transform 0.45s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal { opacity: 1; transform: none; }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      html.reveal-enabled .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.45s ease, transform 0.45s ease; }
+      html.reveal-enabled .reveal.visible { opacity: 1; transform: none; }
+      html.reveal-enabled .reveal.reveal-instant { transition: none; }
+    }
+    @media print {
+      .reveal, html.js .reveal, html.reveal-enabled .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+    }
 
     /* ===== Responsive ===== */
     @media (max-width: 1040px) {
@@ -976,9 +1000,10 @@
       }
       .hero .cta-row > .btn-primary { grid-area: resume; justify-content: center; padding: 10px 16px; }
       .hero .cta-row > #copyEmailBtn {
-        grid-area: email; justify-content: flex-start; background: transparent; border: 0;
-        color: var(--ink-muted); padding: 4px 0; min-height: 32px; font-size: 0.84rem;
-        font-weight: 500; box-shadow: none; white-space: nowrap;
+        grid-area: email; justify-content: center; background: var(--surface);
+        border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+        color: var(--ink); padding: 8px 14px; min-height: 40px; font-size: 0.84rem;
+        font-weight: 600; white-space: nowrap;
       }
       .hero .cta-row > .btn-ghost { padding: 4px 0; min-height: 32px; font-size: 0.84rem; font-weight: 500; }
       .hero .cta-row > .btn-ghost:nth-of-type(2) { grid-area: github; }
@@ -1087,10 +1112,252 @@
       .projects-list-section .project-contact { grid-row: span 7; }
       .project-card .project-status { margin-left: 4px; margin-right: 4px; }
     }
+    /* Jan 1, 2027: Kit Tracker's longer description and four tags need to wrap instead of being clipped. */
+    #log-kit-tracker .project-desc { white-space: normal; height: auto; min-height: 24px; }
+    #log-kit-tracker .tags { flex-wrap: wrap; height: auto; min-height: 24px; row-gap: 4px; }
+    #log-kit-tracker .tag { white-space: nowrap; }
+
+    /* Jan 1, 2027 v2: project filter buttons, chart dimming, Kit Tracker demo, Screenside link-out card */
+    .project-filters {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      margin: -8px 0 24px;
+    }
+    .filter-btn {
+      appearance: none; border: 1px solid var(--line-strong); background: var(--surface);
+      color: var(--ink); font: inherit; font-size: 0.86rem; font-weight: 500;
+      padding: 7px 14px; border-radius: 999px; cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+    .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .filter-btn[aria-pressed="true"] {
+      background: var(--accent); border-color: var(--accent); color: var(--accent-ink);
+    }
+    .filter-btn:focus-visible, .kt-btn:focus-visible, .kt-input:focus-visible, .ss-tool-link:focus-visible {
+      outline: 2px solid var(--accent); outline-offset: 2px;
+    }
+    .filter-status {
+      margin-left: auto; font-size: 0.82rem; color: var(--ink-muted);
+    }
+    .project-card[hidden] { display: none !important; }
+    .port-node.port-dimmed { opacity: 0.24; }
+    .port-pill.port-dimmed { opacity: 0.35; }
+    @media (min-width: 1240px) {
+      .projects-list-section .log-list[data-active-filter="java"] .project-contact { grid-column: span 2; }
+      .projects-list-section .log-list[data-active-filter="javascript"] .project-contact { grid-column: 1 / -1; }
+      .projects-list-section .log-list[data-active-filter="hardware"] .project-contact {
+        grid-column: span 1; flex-direction: column; align-items: stretch; justify-content: space-between; padding: 28px;
+      }
+    }
+    @media (max-width: 680px) {
+      .filter-status { width: 100%; margin-left: 0; margin-top: 4px; }
+    }
+
+    .demo-section { order: 10; padding: 48px 0 56px; }
+    .demo-grid {
+      display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr); gap: 24px; align-items: start;
+    }
+    @media (max-width: 980px) {
+      .demo-grid { grid-template-columns: 1fr; }
+    }
+    .kt-shell {
+      border: 1px solid var(--line-strong); border-radius: 14px; overflow: hidden;
+      background: #0D5C63; color: #FFFFFF; box-shadow: 0 10px 28px rgba(13, 92, 99, 0.12);
+    }
+    html[data-theme="dark"] .kt-shell {
+      background: #102C32; border-color: #265058; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+    .kt-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 16px; background: #094449; border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.82rem;
+    }
+    html[data-theme="dark"] .kt-bar { background: #0B1F24; border-bottom-color: #214A52; }
+    .kt-bar-title { font-weight: 600; color: #FFFFFF; }
+    .kt-bar-meta { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.76rem; color: #8ED6D5; }
+    .kt-disclaimer {
+      padding: 10px 16px; font-size: 0.8rem; line-height: 1.45;
+      background: rgba(0, 0, 0, 0.14); color: #E2F2F1; border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .kt-disclaimer a { color: #8ED6D5; text-decoration: underline; }
+    .kt-log {
+      margin: 0; padding: 14px 16px; height: 340px; overflow-y: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 0.8rem; line-height: 1.5; white-space: pre-wrap; word-break: break-word;
+      color: #FFFFFF; background: transparent;
+    }
+    .kt-log .kt-in { color: #8ED6D5; font-weight: 600; }
+    .kt-log .kt-note { color: #CBE6E5; }
+    .kt-controls {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      padding: 12px 16px; background: #094449; border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    html[data-theme="dark"] .kt-controls { background: #0B1F24; border-top-color: #214A52; }
+    .kt-prompt-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem; color: #8ED6D5; flex: 0 0 auto; max-width: 100%;
+    }
+    .kt-input {
+      flex: 1 1 150px; min-width: 0; padding: 8px 10px; border-radius: 8px;
+      border: 1px solid rgba(142, 214, 213, 0.45); background: rgba(0, 0, 0, 0.22);
+      color: #FFFFFF; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+    }
+    .kt-input::placeholder { color: #B8DCDB; opacity: 0.85; }
+    .kt-btn {
+      appearance: none; border: 1px solid rgba(142, 214, 213, 0.5); background: transparent;
+      color: #FFFFFF; font: inherit; font-size: 0.8rem; font-weight: 600;
+      padding: 8px 12px; border-radius: 8px; cursor: pointer;
+    }
+    .kt-btn:hover { background: rgba(142, 214, 213, 0.16); }
+    .kt-btn-primary { background: #8ED6D5; border-color: #8ED6D5; color: #0B1F24; }
+    .kt-btn-primary:hover { background: #A7E2E1; }
+    .kt-sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+
+    .ss-try-card {
+      border: 1px solid var(--line); border-radius: 14px; background: var(--surface);
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .ss-try-media { aspect-ratio: 16 / 10; background: var(--surface-alt); overflow: hidden; border-bottom: 1px solid var(--line); }
+    .ss-try-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ss-try-body { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .ss-try-kicker { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+    .ss-try-body h3 { margin: 0; font-size: 1.2rem; color: var(--ink); }
+    .ss-try-body p { margin: 0; font-size: 0.88rem; line-height: 1.5; color: var(--ink-muted); }
+    .ss-tool-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+    .ss-tool-link {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 8px 13px; border-radius: 9px; font-size: 0.84rem; font-weight: 600;
+      text-decoration: none; border: 1px solid var(--line-strong); color: var(--ink);
+      background: var(--surface-alt);
+    }
+    .ss-tool-link:hover { border-color: var(--accent); color: var(--accent); }
+    .ss-tool-link.ss-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    .ss-tool-link.ss-primary:hover { opacity: 0.92; color: var(--accent-ink); }
+    .ss-try-note { font-size: 0.78rem !important; color: var(--ink-muted); border-top: 1px solid var(--line); padding-top: 10px; }
+
+    .copy-done { display: none; }
+    #copyEmailBtn.is-copied .copy-desktop,
+    #copyEmailBtn.is-copied .copy-mobile { display: none; }
+    #copyEmailBtn.is-copied .copy-done { display: inline; }
+
+    .experience-section { order: 11; padding: 48px 0 64px; border-top: 1px solid var(--line); }
+    .timeline-list {
+      position: relative; list-style: none; margin: 0; padding: 0 0 0 24px;
+      border-left: 2px solid var(--line-strong);
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .tl-item { position: relative; }
+    .tl-item::before {
+      content: ""; position: absolute; left: -31px; top: 20px;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--surface); border: 2px solid var(--accent);
+    }
+    .tl-item.tl-edu::before { background: var(--accent); }
+    .tl-card {
+      border: 1px solid var(--line); border-radius: 12px; background: var(--surface);
+      overflow: hidden; transition: border-color 140ms ease;
+    }
+    .tl-card:hover { border-color: var(--line-strong); }
+    .tl-trigger {
+      appearance: none; width: 100%; text-align: left; background: transparent; border: 0;
+      padding: 16px 20px; cursor: pointer; color: var(--ink); font: inherit;
+      display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; align-items: center;
+    }
+    .tl-trigger:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 12px; }
+    .tl-role { font-size: 1rem; font-weight: 600; color: var(--ink); }
+    .tl-org { font-size: 0.86rem; color: var(--ink-muted); margin-top: 2px; }
+    .tl-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    .tl-date {
+      font-size: 0.8rem; font-weight: 500; color: var(--accent);
+      white-space: nowrap;
+    }
+    .tl-chevron {
+      width: 18px; height: 18px; color: var(--ink-muted);
+      transition: transform 180ms ease;
+    }
+    .tl-trigger[aria-expanded="true"] .tl-chevron { transform: rotate(180deg); color: var(--accent); }
+    .tl-panel {
+      padding: 0 20px 16px 38px; margin: 0;
+      font-size: 0.88rem; line-height: 1.55; color: var(--ink-muted);
+    }
+    .tl-panel li { margin-bottom: 6px; }
+    .tl-panel li:last-child { margin-bottom: 0; }
+    html.js .tl-panel[hidden] { display: none; }
+    @media (max-width: 680px) {
+      .timeline-list { padding-left: 18px; }
+      .tl-item::before { left: -25px; }
+      .tl-trigger { grid-template-columns: 1fr; padding: 14px 16px; }
+      .tl-right { justify-content: space-between; margin-top: 4px; }
+      .tl-panel { padding: 0 16px 14px 32px; }
+    }
+
+    /* Review fixes: partially visible timeline, Coastwise description, balanced projects, contact band */
+    .tl-panel.tl-always { padding-bottom: 16px; }
+    .tl-panel.tl-always:has(+ .tl-panel:not([hidden])) { padding-bottom: 6px; }
+    #log-coastwise .project-desc { white-space: normal; height: auto; min-height: 24px; }
+
+    .contact-band {
+      order: 12; width: 100%; padding: 56px 0;
+      background: var(--tile-bg); border-top: 1px solid var(--line);
+    }
+    .contact-band .project-contact {
+      display: flex; flex-direction: row; align-items: center; justify-content: space-between;
+      gap: 32px; padding: 0; margin: 0; background: transparent; border: 0; border-radius: 0;
+    }
+    .contact-band .project-contact > div:first-child { max-width: none; }
+    .contact-band .project-contact h3 { font-size: 2rem; }
+    .contact-band .project-contact p { font-size: 1rem; }
+    .contact-band .project-contact .contact-links {
+      display: flex; flex-direction: row; flex-wrap: wrap; align-items: center;
+      justify-content: flex-end; gap: 12px 24px; max-width: 620px;
+    }
+    @media (max-width: 1040px) {
+      .contact-band .project-contact { flex-direction: column; align-items: flex-start; gap: 24px; }
+      .contact-band .project-contact .contact-links { justify-content: flex-start; max-width: none; }
+    }
+    @media (max-width: 680px) {
+      .contact-band { padding: 40px 0; }
+      .contact-band .project-contact h3 { font-size: 1.6rem; }
+      .contact-band .project-contact .contact-links { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .contact-band .project-contact a { overflow-wrap: anywhere; }
+    }
+
+    @media (min-width: 681px) {
+      .projects-list-section .log-list[data-active-filter="all"] #log-esp32-pomodoro,
+      .projects-list-section .log-list[data-active-filter="java"] #log-kit-tracker {
+        display: grid; grid-column: 1 / -1; grid-row: auto;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+        grid-template-rows: repeat(5, auto); column-gap: 28px; align-content: center;
+      }
+      .projects-list-section .log-list[data-active-filter="all"] #log-esp32-pomodoro > .project-tile,
+      .projects-list-section .log-list[data-active-filter="java"] #log-kit-tracker > .project-tile {
+        grid-column: 1; grid-row: 1 / span 5; height: auto; min-height: 152px;
+      }
+      .projects-list-section .log-list[data-active-filter="all"] #log-esp32-pomodoro .project-body > *,
+      .projects-list-section .log-list[data-active-filter="java"] #log-kit-tracker .project-body > * {
+        grid-column: 2;
+      }
+      #log-esp32-pomodoro .project-heading { align-self: end; }
+    }
+    @media (min-width: 681px) and (max-width: 1239px) {
+      .projects-list-section .log-list[data-active-filter="javascript"] #log-coastwise {
+        display: grid; grid-column: 1 / -1; grid-row: auto;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+        grid-template-rows: repeat(5, auto); column-gap: 28px; align-content: center;
+      }
+      .projects-list-section .log-list[data-active-filter="javascript"] #log-coastwise > .project-tile {
+        grid-column: 1; grid-row: 1 / span 5; height: auto; min-height: 152px;
+      }
+      .projects-list-section .log-list[data-active-filter="javascript"] #log-coastwise .project-body > * { grid-column: 2; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .lane-divider, .route-active { animation: none !important; }
-      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+      html.js .reveal, .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
       *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
     }
   </style>
@@ -1128,14 +1395,14 @@
           <div class="name-rule" aria-hidden="true"></div>
           <p class="hero-role">Software Engineering Student · University of New Brunswick</p>
           <p class="hero-sub">
-            Founder of <strong>Screenside Signals</strong>. I build local-first browser tools and Java software, and I direct, review and test AI-assisted projects, from 3D simulations to ESP32 hardware.
+            I build local-first browser tools, Java software and small ESP32 devices.
           </p>
 
           <p class="facts-line">BScSwE<span class="fact-sep">·</span>Expected 2029<span class="fact-sep">·</span>May–Aug 2027<span class="fact-sep mobile-break-sep">·</span><span class="mobile-break" aria-hidden="true"></span>Web, Systems &amp; Hardware</p>
 
           <div class="cta-row">
             <a class="btn btn-primary" href="resume/Ashutosh-Agarwal-Resume.pdf">Download Résumé (PDF)</a>
-            <button class="btn btn-secondary" type="button" id="copyEmailBtn" aria-label="Copy ashutosh.agarwal@unb.ca"><span class="copy-desktop">Copy ashutosh.agarwal@unb.ca</span><span class="copy-mobile">Copy email</span></button>
+            <button class="btn btn-secondary" type="button" id="copyEmailBtn" aria-label="Copy ashutosh.agarwal@unb.ca"><span class="copy-desktop">Copy ashutosh.agarwal@unb.ca</span><span class="copy-mobile">Copy email</span><span class="copy-done" aria-hidden="true">Copied ✓</span></button>
             <a class="btn btn-ghost" href="https://github.com/ashutosh-agarwal-swe" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             <a class="btn btn-ghost" href="https://www.linkedin.com/in/ashutosh-agarwal-unb/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
           </div>
@@ -1193,7 +1460,7 @@
               <span class="section-kicker">Projects</span>
               <h2 id="chartTitle">Project Chart</h2>
             </div>
-            <p class="section-note">Select a project on the chart to see its footage or details, stack, links and AI-authorship note.</p>
+            <p class="section-note">Select a project on the chart to see its footage or details, stack and links.</p>
           </div>
 
           <button class="btn btn-secondary chart-toggle" id="chartToggle" type="button" aria-expanded="false" aria-controls="atlasGrid">Show chart</button>
@@ -1236,9 +1503,9 @@
                 </svg>
                 <button class="port-node port-left" type="button" data-port="screenside" aria-pressed="false" aria-label="Screenside" style="--x:25;--y:38;--mxp:25;--my:29;"><span class="port-marker" aria-hidden="true"></span><span class="port-copy"><span class="port-label-text">Screenside</span><span class="port-sub-text">110 browser tools</span></span></button>
                 <button class="port-node port-left" type="button" data-port="draftboard" aria-pressed="false" aria-label="Draftboard" style="--x:30;--y:12;--mxp:25;--my:5;"><span class="port-marker" aria-hidden="true"></span><span class="port-copy"><span class="port-label-text">Draftboard</span><span class="port-sub-text">Design editor</span></span></button>
-                <button class="port-node" type="button" data-port="coastwise" aria-pressed="true" aria-label="Coastwise" style="--x:71;--y:12;--mxp:74;--my:5;"><span class="port-marker" aria-hidden="true"></span><span class="port-copy"><span class="port-label-text">Coastwise</span><span class="port-sub-text">3D WebGL2 simulation</span></span></button>
+                <button class="port-node" type="button" data-port="coastwise" aria-pressed="true" aria-label="Coastwise" style="--x:71;--y:12;--mxp:74;--my:5;"><span class="port-marker" aria-hidden="true"></span><span class="port-copy"><span class="port-label-text">Coastwise</span><span class="port-sub-text">3D shipping game</span></span></button>
                 <button class="port-node" type="button" data-port="slackwater" aria-pressed="false" aria-label="Slackwater" style="--x:76;--y:38;--mxp:74;--my:29;"><span class="port-marker" aria-hidden="true"></span><span class="port-copy"><span class="port-label-text">Slackwater</span><span class="port-sub-text">In development</span></span></button>
-                <button class="port-node" type="button" data-port="kit-tracker" aria-pressed="false" aria-label="Kit Tracker" style="--x:68;--y:64;--mxp:73;--my:53;"><span class="port-marker" aria-hidden="true"></span><span class="port-copy"><span class="port-label-text">Kit Tracker</span><span class="port-sub-text">Java CLI · Written by me</span></span></button>
+                <button class="port-node" type="button" data-port="kit-tracker" aria-pressed="false" aria-label="Kit Tracker" style="--x:68;--y:64;--mxp:73;--my:53;"><span class="port-marker" aria-hidden="true"></span><span class="port-copy"><span class="port-label-text">Kit Tracker</span><span class="port-sub-text">Java CLI</span></span></button>
                 <button class="port-node" type="button" data-port="esp32-door-sign" aria-pressed="false" aria-label="ESP32 Door Sign" style="--x:40;--y:88;--mxp:50;--my:78;"><span class="port-marker" aria-hidden="true"></span><span class="port-copy"><span class="port-label-text">ESP32 Door Sign</span><span class="port-sub-text">Offline touch sign</span></span></button>
                 <button class="port-node port-left" type="button" data-port="esp32-pomodoro" aria-pressed="false" aria-label="ESP32 Pomodoro Timer" style="--x:31;--y:64;--mxp:26;--my:53;"><span class="port-marker" aria-hidden="true"></span><span class="port-copy"><span class="port-label-text">ESP32 Pomodoro</span><span class="port-sub-text">Touch timer</span></span></button>
               </div>
@@ -1276,11 +1543,11 @@
               <div>
                 <div class="dossier-title-row">
                   <h3 class="dossier-title" id="dossierTitle">Coastwise</h3>
-                  <span class="badge" id="dossierBadge">Live · WebGL2 · MIT</span>
+                  <span class="badge" id="dossierBadge">Live · MIT</span>
                 </div>
-                <p class="dossier-desc" id="dossierDesc">Low-poly 3D shipping-company simulation (v1.3.0) running directly in the browser. Custom WebGL2 renderer with zero runtime libraries and procedural 3D models built directly in code.</p>
+                <p class="dossier-desc" id="dossierDesc">3D shipping game that runs in your browser.</p>
+                <p class="dossier-desc" id="dossierDesc2">Play-tested by 3 outside testers.</p>
                 <div class="tags" id="dossierTags"></div>
-                <p class="ai-note" id="dossierAi">Built by AI; reviewed and tested by me, then play-tested by 3 outside testers.</p>
                 <div class="dossier-links" id="dossierLinks"></div>
               </div>
             </aside>
@@ -1289,7 +1556,7 @@
       </section>
 
       <!-- ALL PROJECTS -->
-      <section class="projects-list-section" id="all-projects" aria-labelledby="logTitle">
+      <section class="projects-list-section reveal" id="all-projects" aria-labelledby="logTitle">
         <span id="systems-games" aria-hidden="true"></span>
         <div class="container">
           <div class="section-head">
@@ -1297,18 +1564,25 @@
               <span class="section-kicker">Overview</span>
               <h2 id="logTitle">All projects</h2>
             </div>
-            <p class="section-note">Links and AI-authorship notes for every project.</p>
+            <p class="section-note">Links for every project.</p>
           </div>
 
-          <div class="log-list">
-            <article class="project-card" id="log-screenside">
+          <div class="project-filters" role="group" aria-label="Filter projects by stack">
+            <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter-btn" type="button" data-filter="java" aria-pressed="false">Java</button>
+            <button class="filter-btn" type="button" data-filter="javascript" aria-pressed="false">JavaScript</button>
+            <button class="filter-btn" type="button" data-filter="hardware" aria-pressed="false">Hardware</button>
+            <span class="filter-status" id="filterStatus" aria-live="polite">Showing all 7 projects</span>
+          </div>
+
+          <div class="log-list" id="projectLogList" data-active-filter="all">
+            <article class="project-card" id="log-screenside" data-category="javascript">
               <div class="project-tile"><picture><source type="image/webp" srcset="media/screenside-clip-poster.webp"><img src="media/screenside-clip-poster.jpg" alt="Screenside tool list, recorded from screenside.ca" width="1040" height="650" loading="lazy"></picture></div>
               <div class="project-body">
                 <div class="project-heading"><h3>Screenside</h3></div>
                 <p class="project-desc">110 free browser tools in English and French.</p>
                 <p class="project-status" aria-hidden="true"></p>
                 <div class="tags"><span class="tag">Offline HTML</span><span class="tag">Bilingual</span><span class="tag">AGPL-3.0</span></div>
-                <p class="project-ai">Built with AI-assisted development (coding fixes, security and optimization).</p>
                 <div class="log-links">
                 <a href="https://screenside.ca/" target="_blank" rel="noopener noreferrer" aria-label="Screenside live site">Visit site ↗</a>
                 <a href="https://github.com/ashutosh-agarwal-swe/screenside" target="_blank" rel="noopener noreferrer" aria-label="Screenside on GitHub">GitHub ↗</a>
@@ -1317,14 +1591,12 @@
               </div>
             </article>
 
-            <article class="project-card" id="log-draftboard">
+            <article class="project-card" id="log-draftboard" data-category="javascript">
               <div class="project-tile"><picture><source type="image/webp" srcset="media/draftboard-clip-poster.webp"><img src="media/draftboard-clip-poster.jpg" alt="Draftboard editor, recorded from draftboard.screenside.ca" width="1040" height="650" loading="lazy"></picture></div>
               <div class="project-body">
                 <div class="project-heading"><h3>Draftboard</h3></div>
                 <p class="project-desc">Design editor for posters, slides and diagrams.</p>
-                <p class="project-status">Reviewed by a theatre production student.</p>
                 <div class="tags"><span class="tag">Source-available (AGPL-3.0 + commercial)</span></div>
-                <p class="project-ai">Written with AI assistance; directed, reviewed, and tested by me, then reviewed by a theatre production student.</p>
                 <div class="log-links">
                 <a href="https://draftboard.screenside.ca/" target="_blank" rel="noopener noreferrer" aria-label="Draftboard live site">Open editor ↗</a>
                 <a href="https://github.com/ashutosh-agarwal-swe/draftboard" target="_blank" rel="noopener noreferrer" aria-label="Draftboard on GitHub">GitHub ↗</a>
@@ -1333,14 +1605,13 @@
               </div>
             </article>
 
-            <article class="project-card" id="log-coastwise">
+            <article class="project-card" id="log-coastwise" data-category="javascript">
               <div class="project-tile"><picture><source type="image/webp" srcset="media/coastwise-still.webp"><img src="media/coastwise-still.jpg" alt="Coastwise 3D shipping simulation, recorded from ashutoshagarwal.ca/coastwise" width="1600" height="1000" loading="lazy"></picture></div>
               <div class="project-body">
                 <div class="project-heading"><h3>Coastwise</h3></div>
-                <p class="project-desc">3D shipping simulation that runs in your browser.</p>
-                <p class="project-status">Play-tested by 3 outside testers.</p>
-                <div class="tags"><span class="tag">Custom WebGL2 renderer</span><span class="tag">MIT</span></div>
-                <p class="project-ai">Built by AI; reviewed and tested by me, then play-tested by 3 outside testers.</p>
+                <p class="project-desc">3D shipping game that runs in your browser. Play-tested by 3 outside testers.</p>
+                <p class="project-status" aria-hidden="true"></p>
+                <div class="tags"><span class="tag">MIT</span><span class="tag">v1.3.0</span></div>
                 <div class="log-links">
                 <a href="https://ashutoshagarwal.ca/coastwise/" target="_blank" rel="noopener noreferrer" aria-label="Coastwise live site">Launch ↗</a>
                 <a href="https://github.com/ashutosh-agarwal-swe/coastwise" target="_blank" rel="noopener noreferrer" aria-label="Coastwise on GitHub">GitHub ↗</a>
@@ -1349,44 +1620,42 @@
               </div>
             </article>
 
-            <article class="project-card project-featured" id="log-kit-tracker">
+            <article class="project-card project-featured" id="log-kit-tracker" data-category="java">
               <span id="kit-tracker-card"></span>
               <div class="project-tile"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="5" y="9" width="38" height="30" rx="4"/><path d="m14 19 6 5-6 5m11 1h10"/></svg></div>
               <div class="project-body">
-                <div class="project-heading"><h3>Kit Tracker</h3><span class="written-badge">Written by me</span></div>
-                <p class="project-desc">Java command-line tracker for shared equipment.</p>
+                <div class="project-heading"><h3>Kit Tracker</h3></div>
+                <p class="project-desc">Command-line Java equipment tracker on linked lists written from scratch; saves to and loads from a file, with 41 JUnit 5 tests run by GitHub Actions.</p>
                 <p class="project-status" aria-hidden="true"></p>
-                <div class="tags"><span class="tag">Java CLI</span><span class="tag">Custom linked lists</span></div>
-                <p class="project-ai">Written by me; AI used for review and debugging.</p>
+                <div class="tags"><span class="tag">Java CLI</span><span class="tag">Custom linked lists</span><span class="tag">JUnit 5</span><span class="tag">GitHub Actions</span></div>
                 <div class="log-links">
+                <a href="#kit-tracker-demo" aria-label="Try interactive Kit Tracker demo">Try demo ↓</a>
                 <a href="https://github.com/ashutosh-agarwal-swe/kit-tracker" target="_blank" rel="noopener noreferrer" aria-label="Kit Tracker on GitHub">GitHub ↗</a>
                 <button class="log-open" type="button" data-port="kit-tracker" aria-label="Show Kit Tracker on chart">Show on chart</button>
                 </div>
               </div>
             </article>
 
-            <article class="project-card" id="log-slackwater">
+            <article class="project-card" id="log-slackwater" data-category="other">
               <div class="project-tile"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 29h36l-6 10H13L6 29Z"/><path d="M13 29V20h22v9M24 8v12m0-11 11 5-11 4M17 20v-5h13v5"/><path d="M5 43c4-3 7-3 11 0s7 3 11 0 7-3 11 0 5-2 6-1"/></svg></div>
               <div class="project-body">
                 <div class="project-heading"><h3>Slackwater</h3></div>
                 <p class="project-desc">Shipping game with search and rescue missions.</p>
                 <p class="project-status">In development (targeting Steam). HTML prototype moving to a game engine.</p>
                 <div class="tags"><span class="tag">In development</span><span class="tag">Steam</span></div>
-                <p class="project-ai">About 90% built by AI; directed, reviewed, and tested by me.</p>
                 <div class="log-links">
                 <button class="log-open" type="button" data-port="slackwater" aria-label="Show Slackwater on chart">Show on chart</button>
                 </div>
               </div>
             </article>
 
-            <article class="project-card" id="log-esp32-door-sign">
+            <article class="project-card" id="log-esp32-door-sign" data-category="hardware">
               <div class="project-tile"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="12" y="12" width="24" height="24" rx="3"/><rect x="19" y="19" width="10" height="10" rx="1"/><path d="M19 5v7m10-7v7M19 36v7m10-7v7M5 19h7m-7 10h7m24-10h7m-7 10h7"/></svg></div>
               <div class="project-body">
                 <div class="project-heading"><h3>ESP32 Door Sign</h3></div>
                 <p class="project-desc">Touchscreen door sign with five status options.</p>
                 <p class="project-status" aria-hidden="true"></p>
                 <div class="tags"><span class="tag">ESP32</span><span class="tag">2.8" touch</span><span class="tag">Offline</span></div>
-                <p class="project-ai">Built with AI-assisted development: I directed the design, then tested, debugged and tuned it on real hardware.</p>
                 <div class="log-links">
                 <a href="https://github.com/ashutosh-agarwal-swe/esp32-door-sign" target="_blank" rel="noopener noreferrer" aria-label="ESP32 Door Sign on GitHub">GitHub ↗</a>
                 <button class="log-open" type="button" data-port="esp32-door-sign" aria-label="Show ESP32 Door Sign on chart">Show on chart</button>
@@ -1394,14 +1663,13 @@
               </div>
             </article>
 
-            <article class="project-card" id="log-esp32-pomodoro">
+            <article class="project-card" id="log-esp32-pomodoro" data-category="hardware">
               <div class="project-tile"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="12" y="12" width="24" height="24" rx="3"/><rect x="19" y="19" width="10" height="10" rx="1"/><path d="M19 5v7m10-7v7M19 36v7m10-7v7M5 19h7m-7 10h7m24-10h7m-7 10h7"/></svg></div>
               <div class="project-body">
                 <div class="project-heading"><h3>ESP32 Pomodoro Timer</h3></div>
                 <p class="project-desc">Touchscreen focus timer with segment display.</p>
                 <p class="project-status" aria-hidden="true"></p>
                 <div class="tags"><span class="tag">ESP32</span><span class="tag">2.8" touch</span><span class="tag">Timer</span></div>
-                <p class="project-ai">Built with AI-assisted development: I directed the design, then tested, debugged and tuned it on real hardware.</p>
                 <div class="log-links">
                 <a href="https://github.com/ashutosh-agarwal-swe/esp32-pomodoro-timer" target="_blank" rel="noopener noreferrer" aria-label="ESP32 Pomodoro Timer on GitHub">GitHub ↗</a>
                 <button class="log-open" type="button" data-port="esp32-pomodoro" aria-label="Show ESP32 Pomodoro Timer on chart">Show on chart</button>
@@ -1409,21 +1677,172 @@
               </div>
             </article>
 
-            <aside class="project-contact" id="contact" aria-label="Contact Ashutosh">
-              <div>
-                <h3>Let’s talk.</h3>
-                <p>Available for a Summer 2027 software internship, from May to August 2027.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE DEMO & SCREENSIDE LINK-OUT -->
+      <section class="demo-section reveal" id="kit-tracker-demo" aria-labelledby="ktDemoTitle">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">Try it out</span>
+              <h2 id="ktDemoTitle">Interactive Kit Tracker demo</h2>
+            </div>
+            <p class="section-note">Interactive demo (simulated in JavaScript; the real app is Java: <a href="https://github.com/ashutosh-agarwal-swe/kit-tracker" target="_blank" rel="noopener noreferrer">view source ↗</a>).</p>
+          </div>
+
+          <div class="demo-grid">
+            <div class="kt-shell" role="region" aria-label="Simulated Kit Tracker command-line demo">
+              <div class="kt-bar">
+                <span class="kt-bar-title">Kit Tracker — Interactive CLI Demo</span>
+                <span class="kt-bar-meta">Simulated in JS · Real app: Java 21</span>
               </div>
-              <div class="contact-links">
-                <a href="mailto:ashutosh.agarwal@unb.ca">ashutosh.agarwal@unb.ca ↗</a>
-                <a href="https://www.linkedin.com/in/ashutosh-agarwal-unb/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-                <a href="https://github.com/ashutosh-agarwal-swe" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                <a href="resume/Ashutosh-Agarwal-Resume.pdf">Résumé PDF ↗</a>
+              <div class="kt-disclaimer">
+                Save (9) and load (10) only keep data in this page; nothing is stored on your device.
+                Type a menu number (1–10) and press Enter.
+              </div>
+              <pre class="kt-log" id="ktLog" tabindex="0" aria-label="Kit Tracker terminal output"></pre>
+              <div class="kt-sr-only" id="ktLive" aria-live="polite" aria-atomic="true"></div>
+              <div class="kt-controls">
+                <label class="kt-prompt-label" id="ktPromptLabel" for="ktInput">Choose an option:</label>
+                <input class="kt-input" id="ktInput" type="text" autocomplete="off" spellcheck="false" placeholder="Type 1–10 + Enter">
+                <button class="kt-btn kt-btn-primary" id="ktSend" type="button">Enter</button>
+                <button class="kt-btn" id="ktReset" type="button">Reset</button>
+              </div>
+            </div>
+
+            <aside class="ss-try-card" id="screenside-try" aria-labelledby="ssTryTitle">
+              <div class="ss-try-media">
+                <picture>
+                  <source type="image/webp" srcset="media/screenside-clip-poster.webp">
+                  <img src="media/screenside-clip-poster.jpg" alt="Screenside browser tools preview, recorded from screenside.ca" width="1040" height="650" loading="lazy">
+                </picture>
+              </div>
+              <div class="ss-try-body">
+                <span class="ss-try-kicker">Screenside</span>
+                <h3 id="ssTryTitle">Popular Screenside tools</h3>
+                <p>110 free browser tools for PDFs, images, text and code. Files stay on your device.</p>
+                <div class="ss-tool-links">
+                  <a class="ss-tool-link ss-primary" href="https://screenside.ca/qr-code/" target="_blank" rel="noopener noreferrer">QR Code Generator ↗</a>
+                  <a class="ss-tool-link" href="https://screenside.ca/merge/" target="_blank" rel="noopener noreferrer">Merge PDF ↗</a>
+                  <a class="ss-tool-link" href="https://screenside.ca/" target="_blank" rel="noopener noreferrer">All 110 tools ↗</a>
+                </div>
               </div>
             </aside>
           </div>
         </div>
       </section>
+
+      <!-- EXPERIENCE & EDUCATION TIMELINE -->
+      <section class="experience-section reveal" id="experience" aria-labelledby="expTitle">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">Background</span>
+              <h2 id="expTitle">Experience &amp; education</h2>
+            </div>
+            <p class="section-note">Select any item to view details.</p>
+          </div>
+
+          <ol class="timeline-list">
+            <li class="tl-item">
+              <div class="tl-card">
+                <button class="tl-trigger" type="button" aria-expanded="false" aria-controls="tl-panel-1">
+                  <div>
+                    <div class="tl-role">Technology Officer</div>
+                    <div class="tl-org">3059 Fredericton North Royal Canadian Army Cadet Corps</div>
+                  </div>
+                  <div class="tl-right">
+                    <span class="tl-date">Sep 2026 – Present</span>
+                    <svg class="tl-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </div>
+                </button>
+                <ul class="tl-panel tl-always" id="tl-preview-1">
+                  <li>Onboard cadets to Cadet365 (the Cadet Organization's Microsoft 365 system) and supervise cadets' 3D-printer use.</li>
+                </ul>
+                <ul class="tl-panel tl-rest" id="tl-panel-1">
+                  <li>Mentor senior cadets in using their leadership and teaching skills in a STEM setting.</li>
+                </ul>
+              </div>
+            </li>
+
+            <li class="tl-item">
+              <div class="tl-card">
+                <button class="tl-trigger" type="button" aria-expanded="true" aria-controls="tl-panel-2">
+                  <div>
+                    <div class="tl-role">Special Projects Officer, Learning Support Centre</div>
+                    <div class="tl-org">Cadets and Junior Canadian Rangers HQ</div>
+                  </div>
+                  <div class="tl-right">
+                    <span class="tl-date">May 2026 – Aug 2026</span>
+                    <svg class="tl-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </div>
+                </button>
+                <ul class="tl-panel" id="tl-panel-2">
+                  <li>Developed Advanced CoDrone Programming training in Python (lesson plans and reference cards), used nationally.</li>
+                  <li>Prepared underwater-robotics (SeaPerch) and 3D-printing training materials; supported summer VR training for cadets and staff (Mission STEM).</li>
+                </ul>
+              </div>
+            </li>
+
+            <li class="tl-item">
+              <div class="tl-card">
+                <button class="tl-trigger" type="button" aria-expanded="true" aria-controls="tl-panel-3">
+                  <div>
+                    <div class="tl-role">Special Projects Officer, Youth Programs</div>
+                    <div class="tl-org">Cadets and Junior Canadian Rangers HQ</div>
+                  </div>
+                  <div class="tl-right">
+                    <span class="tl-date">Feb 2025 – May 2026</span>
+                    <svg class="tl-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </div>
+                </button>
+                <ul class="tl-panel" id="tl-panel-3">
+                  <li>Built a bilingual Advanced Leadership Program (ALP) SharePoint site, used by more than 5,000 people, and presented it to leadership and staff; built a Power Apps workbook for the ALP on SharePoint lists.</li>
+                  <li>Analyzed 10 years of data on cadets who left summer training early using Python and R, validated the results, and presented a 20-page report to leadership and staff.</li>
+                </ul>
+              </div>
+            </li>
+
+            <li class="tl-item tl-edu">
+              <div class="tl-card">
+                <button class="tl-trigger" type="button" aria-expanded="false" aria-controls="tl-panel-4">
+                  <div>
+                    <div class="tl-role">Bachelor of Science in Software Engineering (BScSwE)</div>
+                    <div class="tl-org">University of New Brunswick</div>
+                  </div>
+                  <div class="tl-right">
+                    <span class="tl-date">Expected 2029</span>
+                    <svg class="tl-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </div>
+                </button>
+                <ul class="tl-panel" id="tl-panel-4">
+                  <li>Fredericton, NB · Seeking a Summer 2027 software internship (May–Aug 2027).</li>
+                </ul>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <div class="contact-band">
+        <div class="container">
+      <aside class="project-contact" id="contact" aria-label="Contact Ashutosh">
+        <div>
+          <h3>Let’s talk.</h3>
+          <p>Available for a Summer 2027 software internship, from May to August 2027.</p>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:ashutosh.agarwal@unb.ca">ashutosh.agarwal@unb.ca ↗</a>
+          <a href="https://www.linkedin.com/in/ashutosh-agarwal-unb/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="https://github.com/ashutosh-agarwal-swe" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="resume/Ashutosh-Agarwal-Resume.pdf">Résumé PDF ↗</a>
+        </div>
+      </aside>
+        </div>
+      </div>
     </div>
   </main>
 
@@ -1504,7 +1923,7 @@
           url: "https://ashutoshagarwal.ca/coastwise/",
           still: "media/coastwise-still.jpg",
           recorded: "Recorded from ashutoshagarwal.ca/coastwise",
-          caption: "<strong>Coastwise</strong> — Procedural 3D WebGL2 shipping simulation with zero runtime libraries.",
+          caption: "<strong>Coastwise</strong> — 3D shipping game that runs in your browser.",
           live: "https://ashutoshagarwal.ca/coastwise/",
           repo: "https://github.com/ashutosh-agarwal-swe/coastwise"
         }
@@ -1604,9 +2023,8 @@
       const PROJECTS = {
         "screenside": {
           title: "Screenside", badge: "Live · AGPL-3.0",
-          desc: ["110 free browser tools across PDF (62), Images (15), Text (16), and Developer utilities (17) in English and French. Ships as one offline HTML file (~30 MB) running locally on the user's device with no uploads or accounts."],
+          desc: ["110 free browser tools across PDF (62), Images (15), Text (16), and Developer utilities (17) in English and French. Ships as one offline HTML file (~30 MB) running locally on the user's device with no uploads or accounts.", "Designed around data-minimization principles consistent with Privacy Commissioner guidance on privacy by design."],
           tags: ["HTML / JavaScript", "PDF.js & pdf-lib", "Python Build", "GitHub Actions"],
-          ai: "Built with AI-assisted development (coding fixes, security and optimization).",
           media: { type: "video", webm: "media/screenside-clip.webm", mp4: "media/screenside-clip.mp4", poster: "media/screenside-clip-poster.jpg", recorded: "Recorded from screenside.ca" },
           links: [
             { label: "Visit screenside.ca ↗", href: "https://screenside.ca/", primary: true },
@@ -1615,9 +2033,8 @@
         },
         "draftboard": {
           title: "Draftboard", badge: "Source-available (AGPL-3.0 + commercial)",
-          desc: ["Browser-based design editor for posters, slides, text/Mermaid flowcharts, and business cards. Exports directly to PDF, PNG, SVG, PPTX, GIF, STL, and DXF, with an optional self-hosted Node.js/SQLite server.", "Reviewed by a theatre production student."],
-          tags: ["Vanilla JavaScript", "DOM & Canvas 2D", "Node.js / SQLite"],
-          ai: "Written with AI assistance; directed, reviewed, and tested by me, then reviewed by a theatre production student.",
+          desc: ["Browser-based design editor for posters, slides, text/Mermaid flowcharts, and business cards. Exports directly to PDF, PNG, SVG, PPTX, GIF, STL, and DXF, with an optional self-hosted Node.js/SQLite server."],
+          tags: ["JavaScript", "DOM & Canvas 2D", "Node.js / SQLite"],
           media: { type: "video", webm: "media/draftboard-clip.webm", mp4: "media/draftboard-clip.mp4", poster: "media/draftboard-clip-poster.jpg", recorded: "Recorded from draftboard.screenside.ca" },
           links: [
             { label: "Open Draftboard ↗", href: "https://draftboard.screenside.ca/", primary: true },
@@ -1625,13 +2042,12 @@
           ]
         },
         "coastwise": {
-          title: "Coastwise", badge: "Live · WebGL2 · MIT",
-          desc: ["Low-poly 3D shipping-company simulation (v1.3.0) running directly in the browser. Custom WebGL2 renderer with zero runtime libraries and procedural 3D models built directly in code.", "Play-tested by 3 outside testers from first-year engineering, theatre production and international business."],
-          tags: ["JavaScript", "WebGL2", "Procedural 3D", "Zero Runtime Libraries"],
-          ai: "Built by AI; reviewed and tested by me, then play-tested by 3 outside testers.",
+          title: "Coastwise", badge: "Live · MIT",
+          desc: ["3D shipping game that runs in your browser.", "Play-tested by 3 outside testers."],
+          tags: ["MIT", "v1.3.0"],
           media: { type: "still", recorded: "Recorded from ashutoshagarwal.ca/coastwise" },
           links: [
-            { label: "Launch Coastwise ↗", href: "https://ashutoshagarwal.ca/coastwise/", primary: true },
+            { label: "Play ↗", href: "https://ashutoshagarwal.ca/coastwise/", primary: true },
             { label: "GitHub Repo", href: "https://github.com/ashutosh-agarwal-swe/coastwise" }
           ]
         },
@@ -1639,16 +2055,14 @@
           title: "Slackwater", badge: "In development · Target: Steam",
           desc: ["Semi open-world passenger and cargo shipping game with search and rescue missions.", "HTML prototype moving to a game engine."],
           tags: ["Maritime Simulation", "Search & Rescue"],
-          ai: "About 90% built by AI; directed, reviewed, and tested by me.",
           media: { type: "text", kicker: "Project details", heading: "Slackwater", bullets: ["Semi open-world passenger and cargo shipping game.", "Search and rescue missions.", "In development, targeting Steam."] },
           links: []
         },
         "kit-tracker": {
-          title: "Kit Tracker", badge: "Written by me · Java CLI",
-          desc: ["Interactive command-line tool to add items and people, issue and return equipment, list assigned/unassigned items, and report outstanding kit.", "Built on custom linked lists written from scratch in Java (compiled and run with Java 21)."],
-          tags: ["Java", "Custom Linked Lists", "CLI"],
-          ai: "Written by me; AI used for review and debugging.",
-          media: { type: "text", kicker: "Written by me", heading: "Kit Tracker · Java CLI", bullets: ["Add items and people, issue and return equipment.", "List assigned and unassigned items, and report outstanding kit.", "Custom linked lists written from scratch in Java."] },
+          title: "Kit Tracker", badge: "Java CLI · MIT",
+          desc: ["Command-line Java equipment tracker on linked lists written from scratch; saves to and loads from a file, with 41 JUnit 5 tests run by GitHub Actions."],
+          tags: ["Java CLI", "Custom linked lists", "JUnit 5", "GitHub Actions"],
+          media: { type: "text", kicker: "Project details", heading: "Kit Tracker · Java CLI", bullets: ["Add items and people, issue and return equipment.", "List assigned and unassigned items, and report outstanding kit.", "Saves to and loads from a file.", "41 JUnit 5 tests run by GitHub Actions."] },
           links: [
             { label: "View on GitHub ↗", href: "https://github.com/ashutosh-agarwal-swe/kit-tracker", primary: true }
           ]
@@ -1657,7 +2071,6 @@
           title: "ESP32 Door Sign", badge: 'ESP32 · 2.8" Touch · Offline',
           desc: ["Standalone touchscreen status sign for an office door with five one-tap colour-coded signs, 180-degree flip, persistent touch calibration, and WiFi/Bluetooth disabled at boot."],
           tags: ["ESP32", "Arduino Framework", "TFT_eSPI", "Offline"],
-          ai: "Built with AI-assisted development: I directed the design, then tested, debugged and tuned it on real hardware.",
           media: { type: "text", kicker: "Project details", heading: "ESP32 Door Sign", bullets: ["Five one-tap colour-coded signs.", "180-degree flip and persistent touch calibration.", "WiFi and Bluetooth disabled at boot, so the sign runs offline."] },
           links: [
             { label: "View on GitHub ↗", href: "https://github.com/ashutosh-agarwal-swe/esp32-door-sign", primary: true }
@@ -1667,7 +2080,6 @@
           title: "ESP32 Pomodoro Timer", badge: 'ESP32 · 2.8" Touch',
           desc: ['Standalone 2.8" touchscreen Pomodoro timer (25 min focus, 5 min short break, 20 min long break after 4 sessions) drawing seven-segment digits segment by segment with an evolving anchor graphic.'],
           tags: ["ESP32", "Arduino Framework", "LovyanGFX", "Touch UI"],
-          ai: "Built with AI-assisted development: I directed the design, then tested, debugged and tuned it on real hardware.",
           media: { type: "text", kicker: "Project details", heading: "ESP32 Pomodoro Timer", bullets: ["25 min focus, 5 min short break, 20 min long break after 4 sessions.", "Seven-segment digits drawn segment by segment.", "Progress bar and an evolving anchor graphic."] },
           links: [
             { label: "View on GitHub ↗", href: "https://github.com/ashutosh-agarwal-swe/esp32-pomodoro-timer", primary: true }
@@ -1687,7 +2099,6 @@
       const dossierBadge = document.getElementById("dossierBadge");
       const dossierDesc = document.getElementById("dossierDesc");
       const dossierTags = document.getElementById("dossierTags");
-      const dossierAi = document.getElementById("dossierAi");
       const dossierLinks = document.getElementById("dossierLinks");
       const dossierMedia = document.getElementById("dossierMedia");
       const dossierSpecWrap = document.getElementById("dossierSpecWrap");
@@ -1783,7 +2194,6 @@
         } else if (extra) {
           extra.style.display = "none";
         }
-        dossierAi.textContent = p.ai;
         dossierTags.textContent = "";
         p.tags.forEach(function (t) { const s = document.createElement("span"); s.className = "tag"; s.textContent = t; dossierTags.appendChild(s); });
         dossierLinks.textContent = "";
@@ -1883,32 +2293,425 @@
         if (key) selectPort(key, false);
       });
 
-      // Scroll reveal
-      if (!reducedMotion && "IntersectionObserver" in window) {
-        const revObs = new IntersectionObserver(function (entries) {
-          entries.forEach(function (e) {
-            if (e.isIntersecting) {
-              e.target.classList.add("visible");
-              revObs.unobserve(e.target);
+      // Scroll reveal (the head script also reveals everything after 1.5 seconds)
+      (function () {
+        const revealRoot = document.documentElement;
+        const items = Array.from(document.querySelectorAll(".reveal"));
+        function showNow(el) {
+          if (!el.classList.contains("visible")) el.classList.add("reveal-instant");
+          el.classList.add("visible");
+        }
+        function showAll() {
+          items.forEach(showNow);
+          revealRoot.classList.remove("reveal-enabled");
+        }
+        function showCurrent() {
+          const height = window.innerHeight || document.documentElement.clientHeight;
+          let target = null;
+          if (window.location.hash) {
+            try { target = document.getElementById(decodeURIComponent(window.location.hash.slice(1))); } catch (e) {}
+          }
+          items.forEach(function (el) {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < height || (target && (el === target || el.contains(target) || target.contains(el)))) {
+              showNow(el);
             }
           });
-        }, { threshold: 0.12 });
-        document.querySelectorAll(".reveal").forEach(function (el) { revObs.observe(el); });
-      } else {
-        document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("visible"); });
-      }
+        }
+        if (reducedMotion || !("IntersectionObserver" in window) || !revealRoot.classList.contains("reveal-enabled")) {
+          showAll();
+          return;
+        }
+        showCurrent();
+        try {
+          const revObs = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting || e.boundingClientRect.top < 0) {
+                e.target.classList.add("visible");
+                revObs.unobserve(e.target);
+              }
+            });
+          }, { threshold: 0.01 });
+          items.forEach(function (el) {
+            if (!el.classList.contains("visible")) revObs.observe(el);
+          });
+          window.addEventListener("load", showCurrent);
+          window.addEventListener("pageshow", showCurrent);
+          window.addEventListener("hashchange", showCurrent);
+          window.addEventListener("beforeprint", showAll);
+        } catch (e) {
+          showAll();
+        }
+      })();
 
-      // Copy email
+      // Copy email (navigator.clipboard with execCommand fallback + aria-live confirmation)
       const copyBtn = document.getElementById("copyEmailBtn");
       const toast = document.getElementById("toast");
       let toastTimer = null;
-      copyBtn.addEventListener("click", function () {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText("ashutosh.agarwal@unb.ca").catch(function () {});
-        }
-        toast.classList.add("show");
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+      function confirmCopied() {
+        copyBtn.classList.add("is-copied");
+        toast.textContent = "";
+        setTimeout(function () {
+          toast.textContent = "Copied ashutosh.agarwal@unb.ca";
+          toast.classList.add("show");
+        }, 20);
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 2200);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove("show");
+          copyBtn.classList.remove("is-copied");
+        }, 2200);
+      }
+      copyBtn.addEventListener("click", function () {
+        const email = "ashutosh.agarwal@unb.ca";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(confirmCopied).catch(function () {
+            fallbackCopy(email);
+            confirmCopied();
+          });
+        } else {
+          fallbackCopy(email);
+          confirmCopied();
+        }
+      });
+
+      // Project stack filter buttons + chart dimming
+      const filterBtns = Array.from(document.querySelectorAll(".filter-btn"));
+      const logList = document.getElementById("projectLogList");
+      const filterStatus = document.getElementById("filterStatus");
+      const projectCards = Array.from(document.querySelectorAll("#projectLogList .project-card"));
+      const PORT_CATEGORIES = {
+        "screenside": "javascript",
+        "draftboard": "javascript",
+        "coastwise": "javascript",
+        "kit-tracker": "java",
+        "slackwater": "other",
+        "esp32-door-sign": "hardware",
+        "esp32-pomodoro": "hardware"
+      };
+
+      function applyFilter(cat) {
+        if (!logList) return;
+        logList.setAttribute("data-active-filter", cat);
+        let shown = 0;
+        projectCards.forEach(function (card) {
+          const match = cat === "all" || card.getAttribute("data-category") === cat;
+          card.hidden = !match;
+          if (match) shown++;
+        });
+        filterBtns.forEach(function (btn) {
+          btn.setAttribute("aria-pressed", String(btn.getAttribute("data-filter") === cat));
+        });
+        document.querySelectorAll(".port-node[data-port], .port-pill[data-port]").forEach(function (el) {
+          const key = el.getAttribute("data-port");
+          const match = cat === "all" || PORT_CATEGORIES[key] === cat;
+          el.classList.toggle("port-dimmed", !match);
+        });
+        if (filterStatus) {
+          if (cat === "all") {
+            filterStatus.textContent = "Showing all " + shown + " projects";
+          } else {
+            const label = cat === "javascript" ? "JavaScript" : cat.charAt(0).toUpperCase() + cat.slice(1);
+            filterStatus.textContent = "Showing " + shown + " " + label + (shown === 1 ? " project" : " projects");
+          }
+        }
+      }
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyFilter(btn.getAttribute("data-filter") || "all");
+        });
+      });
+
+      // Kit Tracker interactive CLI demo (in-memory only; exact strings from commit 131f4c7)
+      const ktLog = document.getElementById("ktLog");
+      const ktLive = document.getElementById("ktLive");
+      const ktPromptLabel = document.getElementById("ktPromptLabel");
+      const ktInput = document.getElementById("ktInput");
+      const ktSend = document.getElementById("ktSend");
+      const ktReset = document.getElementById("ktReset");
+
+      if (ktLog && ktInput && ktSend && ktReset) {
+        const MENU = [
+          "1. Add an item",
+          "2. Add a person",
+          "3. Issue an item",
+          "4. Return an item",
+          "5. List what each person has",
+          "6. List unassigned items",
+          "7. Report outstanding items",
+          "8. Quit",
+          "9. Save to file",
+          "10. Load from file"
+        ].join("\n");
+        const DATA_FILE = "data/kit-tracker.tsv";
+
+        let items = [];
+        let people = [];
+        let savedSnapshot = null;
+        let step = "menu";
+        let pendingTag = "";
+        let running = true;
+
+        function appendText(text, cls) {
+          if (cls) {
+            const span = document.createElement("span");
+            span.className = cls;
+            span.textContent = text;
+            ktLog.appendChild(span);
+          } else {
+            ktLog.appendChild(document.createTextNode(text));
+          }
+          ktLog.scrollTop = ktLog.scrollHeight;
+        }
+
+        function announce(msg) {
+          if (ktLive) ktLive.textContent = msg;
+        }
+
+        function setPrompt(p) {
+          ktPromptLabel.textContent = p.trim();
+        }
+
+        function showMenu() {
+          appendText("\n" + MENU + "\n");
+          setPrompt("Choose an option:");
+        }
+
+        function findItem(tag) {
+          return items.find(function (it) { return it.tag === tag; }) || null;
+        }
+
+        function findPerson(name) {
+          return people.find(function (p) { return p === name; }) || null;
+        }
+
+        function listItemsHeldBy(person) {
+          const held = items.filter(function (it) { return it.holder === person; });
+          if (held.length === 0) return "\t(nothing)\n";
+          return held.map(function (it) { return "\t" + it.tag + " - " + it.description + "\n"; }).join("");
+        }
+
+        function listByPerson() {
+          if (people.length === 0) return "No people have been added yet.\n";
+          return people.map(function (p) { return p + ":\n" + listItemsHeldBy(p); }).join("");
+        }
+
+        function listUnassigned() {
+          const free = items.filter(function (it) { return it.holder === null; });
+          if (free.length === 0) return "\t(nothing)\n";
+          return free.map(function (it) { return "\t" + it.tag + " - " + it.description + "\n"; }).join("");
+        }
+
+        function reportOutstanding() {
+          const out = items.filter(function (it) { return it.holder !== null; });
+          let res = out.length === 0
+            ? "\t(nothing)\n"
+            : out.map(function (it) { return "\t" + it.tag + " - " + it.description + "\twith " + it.holder + "\n"; }).join("");
+          res += out.length + " of " + items.length + " items outstanding.\n";
+          return res;
+        }
+
+        function resetDemo() {
+          items = [
+            { tag: "P-01", description: "Projector", holder: "Sam Lee" },
+            { tag: "L-04", description: "Laptop 04", holder: null },
+            { tag: "T-02", description: "Tripod", holder: null }
+          ];
+          people = ["Sam Lee", "Maya Patel"];
+          savedSnapshot = null;
+          step = "menu";
+          pendingTag = "";
+          running = true;
+          ktInput.disabled = false;
+          ktSend.disabled = false;
+          ktInput.value = "";
+          ktLog.textContent = "";
+          appendText("Kit Tracker\n");
+          appendText("[Demo: sample data added: P-01 Projector (with Sam Lee), L-04 Laptop 04, T-02 Tripod; people: Sam Lee, Maya Patel.]\n", "kt-note");
+          showMenu();
+          announce("Kit Tracker demo reset with sample equipment.");
+        }
+
+        function handleInput() {
+          if (!running) return;
+          const raw = ktInput.value.trim();
+          ktInput.value = "";
+          const promptNow = ktPromptLabel.textContent + " ";
+          appendText(promptNow);
+          appendText(raw + "\n", "kt-in");
+
+          let reply = "";
+          if (step === "menu") {
+            appendText("\n");
+            if (raw === "1") {
+              step = "addItemTag";
+              setPrompt("Item tag (e.g. R-01):");
+              announce("Enter item tag, for example R-01.");
+              return;
+            } else if (raw === "2") {
+              step = "addPersonName";
+              setPrompt("Person's name:");
+              announce("Enter person's name.");
+              return;
+            } else if (raw === "3") {
+              step = "issueTag";
+              setPrompt("Item tag:");
+              announce("Enter item tag to issue.");
+              return;
+            } else if (raw === "4") {
+              step = "returnTag";
+              setPrompt("Item tag:");
+              announce("Enter item tag to return.");
+              return;
+            } else if (raw === "5") {
+              reply = listByPerson();
+              appendText(reply);
+            } else if (raw === "6") {
+              reply = "Unassigned items:\n" + listUnassigned();
+              appendText(reply);
+            } else if (raw === "7") {
+              reply = "Outstanding items:\n" + reportOutstanding();
+              appendText(reply);
+            } else if (raw === "8") {
+              running = false;
+              reply = "Goodbye.";
+              appendText(reply + "\n");
+              appendText("[Session ended. Click Reset to start again.]\n", "kt-note");
+              ktInput.disabled = true;
+              ktSend.disabled = true;
+              setPrompt("Session ended:");
+              announce("Goodbye. Session ended.");
+              return;
+            } else if (raw === "9") {
+              savedSnapshot = {
+                items: items.map(function (it) { return { tag: it.tag, description: it.description, holder: it.holder }; }),
+                people: people.slice()
+              };
+              reply = "Saved to " + DATA_FILE + ".";
+              appendText(reply + "\n");
+              appendText("[Simulated in page memory only — no real file, no localStorage, no cookies.]\n", "kt-note");
+            } else if (raw === "10") {
+              if (savedSnapshot === null) {
+                reply = "There is no saved file at " + DATA_FILE + ". The inventory was not changed.";
+                appendText(reply + "\n");
+              } else {
+                items = savedSnapshot.items.map(function (it) { return { tag: it.tag, description: it.description, holder: it.holder }; });
+                people = savedSnapshot.people.slice();
+                reply = "Loaded " + DATA_FILE + ". It has replaced the inventory you had.";
+                appendText(reply + "\n");
+                appendText("[Restored from page memory only — no real file, no localStorage, no cookies.]\n", "kt-note");
+              }
+            } else {
+              reply = "Please enter a number from 1 to 10.";
+              appendText(reply + "\n");
+            }
+            announce(reply.replace(/\s+/g, " ").trim());
+            showMenu();
+          } else if (step === "addItemTag") {
+            pendingTag = raw;
+            step = "addItemDesc";
+            setPrompt("Description:");
+            announce("Enter description.");
+          } else if (step === "addItemDesc") {
+            if (pendingTag === "") {
+              reply = "The tag cannot be blank.";
+            } else if (raw === "") {
+              reply = "The description cannot be blank.";
+            } else if (!findItem(pendingTag)) {
+              items.push({ tag: pendingTag, description: raw, holder: null });
+              reply = "Added item " + pendingTag + ".";
+            } else {
+              reply = "There is already an item with tag " + pendingTag + ".";
+            }
+            appendText(reply + "\n");
+            announce(reply);
+            step = "menu";
+            showMenu();
+          } else if (step === "addPersonName") {
+            if (raw === "") {
+              reply = "The name cannot be blank.";
+            } else if (!findPerson(raw)) {
+              people.push(raw);
+              reply = "Added " + raw + ".";
+            } else {
+              reply = raw + " has already been added.";
+            }
+            appendText(reply + "\n");
+            announce(reply);
+            step = "menu";
+            showMenu();
+          } else if (step === "issueTag") {
+            pendingTag = raw;
+            step = "issueName";
+            setPrompt("Issue to (name):");
+            announce("Enter person's name to issue to.");
+          } else if (step === "issueName") {
+            const it = findItem(pendingTag);
+            const p = findPerson(raw);
+            if (!it) {
+              reply = "No item has the tag " + pendingTag + ".";
+            } else if (!p) {
+              reply = "Nobody named " + raw + " has been added.";
+            } else if (it.holder === null) {
+              it.holder = p;
+              reply = pendingTag + " issued to " + raw + ".";
+            } else {
+              reply = pendingTag + " is already out with " + it.holder + ".";
+            }
+            appendText(reply + "\n");
+            announce(reply);
+            step = "menu";
+            showMenu();
+          } else if (step === "returnTag") {
+            const it = findItem(raw);
+            if (!it) {
+              reply = "No item has the tag " + raw + ".";
+            } else if (it.holder !== null) {
+              it.holder = null;
+              reply = raw + " returned.";
+            } else {
+              reply = raw + " was not issued to anyone.";
+            }
+            appendText(reply + "\n");
+            announce(reply);
+            step = "menu";
+            showMenu();
+          }
+        }
+
+        ktSend.addEventListener("click", handleInput);
+        ktInput.addEventListener("keydown", function (e) {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            handleInput();
+          }
+        });
+        ktReset.addEventListener("click", resetDemo);
+        resetDemo();
+      }
+
+      // Clickable experience timeline (collapsed only when JS runs; real buttons with aria-expanded)
+      const tlTriggers = Array.from(document.querySelectorAll(".tl-trigger"));
+      tlTriggers.forEach(function (btn) {
+        const panelId = btn.getAttribute("aria-controls");
+        const panel = panelId ? document.getElementById(panelId) : null;
+        if (!panel) return;
+        panel.hidden = btn.getAttribute("aria-expanded") !== "true";
+        btn.addEventListener("click", function () {
+          const open = btn.getAttribute("aria-expanded") === "true";
+          btn.setAttribute("aria-expanded", String(!open));
+          panel.hidden = open;
+        });
       });
     })();
   </script>
