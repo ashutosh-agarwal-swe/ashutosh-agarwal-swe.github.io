@@ -14,7 +14,7 @@
   <meta property="og:locale" content="en_CA">
   <meta property="og:site_name" content="Ashutosh Agarwal">
   <meta property="og:title" content="Ashutosh Agarwal — Software Engineering Student, UNB">
-  <meta property="og:description" content="Software Engineering student at UNB. Local-first browser tools, Java software, 3D simulations, and ESP32 hardware. Seeking a Summer 2027 software internship.">
+  <meta property="og:description" content="Software Engineering student at UNB. Tested Java, bilingual browser tools and SharePoint. Seeking a Summer 2027 software internship.">
   <meta property="og:url" content="https://ashutoshagarwal.ca/">
   <meta property="og:image" content="https://ashutoshagarwal.ca/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
   <meta property="og:image:alt" content="Ashutosh Agarwal — Software Engineering Student, University of New Brunswick">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Ashutosh Agarwal — Software Engineering Student, UNB">
-  <meta name="twitter:description" content="Software Engineering student at UNB. Seeking a Summer 2027 software internship.">
+  <meta name="twitter:description" content="Software Engineering student at UNB. Tested Java, bilingual browser tools and SharePoint. Seeking a Summer 2027 software internship.">
   <meta name="twitter:image" content="https://ashutoshagarwal.ca/og-image.png">
 
   <!-- Structured Data (AEO / SEO) -->
@@ -837,9 +837,11 @@
       display: block; margin: 0 0 24px; padding: 8px 0;
       background: transparent; border: 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
       border-radius: 0; font-family: var(--sans); font-size: 0.875rem; font-weight: 500;
-      color: var(--ink-muted); letter-spacing: 0; line-height: 1.5; white-space: nowrap;
+      color: var(--ink-muted); letter-spacing: 0; line-height: 1.5; white-space: normal;
     }
     .facts-line .fact-sep { margin: 0 6px; }
+    .hero-sub { text-wrap: balance; }
+    .facts-line .fact-group { white-space: nowrap; }
     .badge, .tag, .stage-tab, .icon-btn, .theme-toggle, .panel-topbar, .port-pill,
     .dossier-recorded, .stage-proof, .media-play-btn, .browser-bar {
       font-family: var(--sans); letter-spacing: 0; text-transform: none;
@@ -1395,10 +1397,10 @@
           <div class="name-rule" aria-hidden="true"></div>
           <p class="hero-role">Software Engineering Student · University of New Brunswick</p>
           <p class="hero-sub">
-            I build local-first browser tools, Java software and small ESP32 devices.
+            I turn workplace problems into working software: tested Java, bilingual web tools and SharePoint.
           </p>
 
-          <p class="facts-line">BScSwE<span class="fact-sep">·</span>Expected 2029<span class="fact-sep">·</span>May–Aug 2027<span class="fact-sep mobile-break-sep">·</span><span class="mobile-break" aria-hidden="true"></span>Web, Systems &amp; Hardware</p>
+          <p class="facts-line">BScSwE<span class="fact-sep">·</span><wbr><span class="fact-group">Expected 2029</span><span class="fact-sep">·</span><wbr><span class="fact-group">May–Aug 2027</span><span class="fact-sep mobile-break-sep">·</span><span class="mobile-break" aria-hidden="true"></span><wbr><span class="fact-group">Java · Tested Software · SharePoint</span></p>
 
           <div class="cta-row">
             <a class="btn btn-primary" href="resume/Ashutosh-Agarwal-Resume.pdf">Download Résumé (PDF)</a>
@@ -1611,7 +1613,7 @@
                 <div class="project-heading"><h3>Coastwise</h3></div>
                 <p class="project-desc">3D shipping game that runs in your browser. Play-tested by 3 outside testers.</p>
                 <p class="project-status" aria-hidden="true"></p>
-                <div class="tags"><span class="tag">MIT</span><span class="tag">v1.3.0</span></div>
+                <div class="tags"><span class="tag">MIT</span></div>
                 <div class="log-links">
                 <a href="https://ashutoshagarwal.ca/coastwise/" target="_blank" rel="noopener noreferrer" aria-label="Coastwise live site">Launch ↗</a>
                 <a href="https://github.com/ashutosh-agarwal-swe/coastwise" target="_blank" rel="noopener noreferrer" aria-label="Coastwise on GitHub">GitHub ↗</a>
@@ -1799,7 +1801,7 @@
                   </div>
                 </button>
                 <ul class="tl-panel" id="tl-panel-3">
-                  <li>Built a bilingual Advanced Leadership Program (ALP) SharePoint site, used by more than 5,000 people, and presented it to leadership and staff; built a Power Apps workbook for the ALP on SharePoint lists.</li>
+                  <li>Built a bilingual Advanced Leadership Program (ALP) SharePoint site for an audience of more than 5,000 people, and presented it to leadership and staff; built a Power Apps workbook for the ALP on SharePoint lists.</li>
                   <li>Analyzed 10 years of data on cadets who left summer training early using Python and R, validated the results, and presented a 20-page report to leadership and staff.</li>
                 </ul>
               </div>
@@ -2044,7 +2046,7 @@
         "coastwise": {
           title: "Coastwise", badge: "Live · MIT",
           desc: ["3D shipping game that runs in your browser.", "Play-tested by 3 outside testers."],
-          tags: ["MIT", "v1.3.0"],
+          tags: ["MIT"],
           media: { type: "still", recorded: "Recorded from ashutoshagarwal.ca/coastwise" },
           links: [
             { label: "Play ↗", href: "https://ashutoshagarwal.ca/coastwise/", primary: true },

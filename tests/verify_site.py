@@ -130,7 +130,8 @@ def main() -> int:
     # Jan 1, 2027: the theatre-student review and the play-test fact are plain description facts again.
     check("theatre production student" not in index_text, "Draftboard review fact should be on LinkedIn only")
     check("Play-tested by 3 outside testers." in index_text, "Missing Coastwise play-test fact")
-    check('"v1.3.0"' in index_text and "1.2.0" not in index_text, "Coastwise version must be v1.3.0")
+    # Jan 2, 2027: Coastwise version numbers removed (the repo moves on; MIT stays).
+    check(re.search(r"\bv?1\.\d+\.\d+\b", index_text) is None, "Coastwise version number must not appear")
     check("In development (targeting Steam)" in index_text, "Missing Slackwater status")
 
     # Jan 1, 2027: all AI lines removed from the landing site.
